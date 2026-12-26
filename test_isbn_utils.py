@@ -38,3 +38,11 @@ def test_find_isbn_in_text():
     assert isbn_utils.find_isbn_in_text("ISBN: 074348858X") == "074348858X"
     assert isbn_utils.find_isbn_in_text("ISBN: 0743488589") is None
     assert isbn_utils.find_isbn_in_text("ISBN: 978-0743488587") == "9780743488587"
+
+
+@pytest.mark.parametrize("barcode", ["1234567890128", "9790123456785"])
+def test_skip_non_isbn_barcodes_with_valid_check_digits(barcode: str) -> None:
+    assert not isbn_utils.isbn13_valid(barcode)
+    assert not isbn_utils.isbn_valid(barcode)
+    text = f"Barcode: {barcode} ISBN: 979-10-90636-07-1"
+    assert isbn_utils.find_isbn_in_text(text) == "9791090636071"
