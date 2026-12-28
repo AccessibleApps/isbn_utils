@@ -23,6 +23,9 @@ def isbn10_valid(isbn: str) -> bool:
 def isbn13_valid(isbn: str) -> bool:
     if len(isbn) != 13:
         return False
+    # The 979-0 range identifies printed music (ISMN).
+    if not isbn.startswith(("978", "979")) or isbn.startswith("9790"):
+        return False
     for digit in isbn:
         if digit not in string.digits:
             return False
